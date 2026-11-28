@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <!--
 README 用の画像のもと。全体を1枚の紙として組み、?g= でえらんだ部分だけを切りだす。
-  profile-main.png    : ?g=main    (見出し〜進め方と強み)
+  profile-main.png      : ?g=main      (見出し〜対応できる仕事)
+  profile-works.png     : ?g=works     (作品。紹介ページへのリンクにする)
+  profile-strengths.png : ?g=strengths (進め方と強み)
   profile-own.png     : ?g=own     (自社サービス)
   profile-contact.png : ?g=contact (ご依頼・ご相談)
 1枚の紙から切りだすので、重ねると方眼がそのままつながる。
@@ -44,9 +46,12 @@ h2{font-size:30px;font-weight:900;line-height:1.3;margin-bottom:18px}
 .works{position:relative}
 .works table{width:100%;border-collapse:collapse;text-align:left}
 .works th{font-size:16px;font-weight:700;padding:12px 14px;border-bottom:2px solid #1F2A5C}
-.works td{font-family:'DotGothic16',sans-serif;font-size:18px;color:#4A5578;padding:34px 14px 40px}
+.works td{font-family:'DotGothic16',sans-serif;font-size:15px;line-height:1.5;color:#4A5578;padding:11px 12px;border-top:1px dashed #9DB4C9;vertical-align:top}
+.works tr:nth-child(2) td{border-top:0}
+.works td:first-child{font-family:'Zen Kaku Gothic New',sans-serif;font-size:15px;font-weight:700;color:#1F2A5C;width:46%}
+.note .link{font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .works th+th,.works td+td{border-left:1px solid #9DB4C9}
-.stamp{position:absolute;right:98px;bottom:6px;width:92px;height:92px;box-sizing:border-box;border:4px solid #C8322B;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#C8322B;font-size:23px;font-weight:900;line-height:1;transform:rotate(-12deg)}
+.stamp{position:absolute;right:-4px;top:-80px;background:rgba(238,243,241,.85);width:92px;height:92px;box-sizing:border-box;border:4px solid #C8322B;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#C8322B;font-size:23px;font-weight:900;line-height:1;transform:rotate(-12deg)}
 #own p{font-weight:500}
 #own .link{font-weight:700;text-decoration:underline;text-underline-offset:4px}
 #contact .box{padding:24px 18px 28px}
@@ -81,12 +86,18 @@ h2{font-size:30px;font-weight:900;line-height:1.3;margin-bottom:18px}
 <h2>作品</h2>
 <div class="box works">
 <table>
-<tr><th>名前</th><th>何を解決するか</th><th>デモ</th></tr>
-<tr><td>準備中</td><td>準備中</td><td>準備中</td></tr>
+<tr><th>名前</th><th>何が楽になるか</th></tr>
+<tr><td>予約フォームの自動化</td><td>受付から返信まで自動に</td></tr>
+<tr><td>請求書PDFのデータ化</td><td>読み取って表にまとめる</td></tr>
+<tr><td>競合価格チェッカー</td><td>毎朝の価格確認を自動に</td></tr>
+<tr><td>在庫切れ・入荷の通知</td><td>在庫の変化を通知する</td></tr>
+<tr><td>営業リスト自動作成</td><td>条件に合う会社を一覧に</td></tr>
+<tr><td>口コミ分析</td><td>不満の傾向をグラフに</td></tr>
+<tr><td>EC在庫の同期</td><td>複数の店の在庫をそろえる</td></tr>
 </table>
-<div class="stamp">準備中</div>
+<div class="stamp">公開中</div>
 </div>
-<p class="note">公開できしだい、ここに追加します。</p>
+<p class="note">どれも、その場で触って試せます。<br><span class="link">デモつきの紹介ページを見る</span></p>
 </section>
 
 <section id="strengths">
@@ -111,7 +122,7 @@ h2{font-size:30px;font-weight:900;line-height:1.3;margin-bottom:18px}
 </div>
 </section>
 <script>
-const groups={main:['hero','services','works','strengths'],own:['own'],contact:['contact']};
+const groups={main:['hero','services'],works:['works'],strengths:['strengths'],own:['own'],contact:['contact']};
 const pick=new URLSearchParams(location.search).get('g');
 document.fonts.ready.then(()=>{
   let offset=0;
